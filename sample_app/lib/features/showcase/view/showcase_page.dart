@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../design_system/tokens/app_spacing.dart';
 import '../../../design_system/components/app_button.dart';
+import '../../../design_system/components/app_input.dart';
+import '../../../design_system/components/app_password_input.dart';
 
 class ShowcasePage extends StatelessWidget {
   const ShowcasePage({super.key});
@@ -129,7 +131,70 @@ class ShowcasePage extends StatelessWidget {
                 ),
               ],
             ),
+            // Seção de Inputs
+            _buildSection(
+              context,
+              title: 'Input Fields',
+              children: [
+                // Input default
+                const Text('Default', style: TextStyle(fontWeight: FontWeight.bold)),
+                const SizedBox(height: AppSpacing.sm),
+                const AppInput(
+                  label: 'Label',
+                  placeholder: 'Placeholder',
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Input com texto
+                const Text('With Text', style: TextStyle(fontWeight: FontWeight.bold)),
+                const SizedBox(height: AppSpacing.sm),
+                AppInput(
+                  label: 'Label',
+                  controller: TextEditingController(text: 'Text'),
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Input com helper
+                const Text('With Helper', style: TextStyle(fontWeight: FontWeight.bold)),
+                const SizedBox(height: AppSpacing.sm),
+                const AppInput(
+                  label: 'Label',
+                  placeholder: 'Placeholder',
+                  helperText: 'This is a helpful message',
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Input com erro
+                const Text('With Error', style: TextStyle(fontWeight: FontWeight.bold)),
+                const SizedBox(height: AppSpacing.sm),
+                AppInput(
+                  label: 'Label',
+                  controller: TextEditingController(text: 'Text'),
+                  errorText: 'This is an error message',
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Text Area
+                const Text('Text Area', style: TextStyle(fontWeight: FontWeight.bold)),
+                const SizedBox(height: AppSpacing.sm),
+                const AppInput(
+                  label: 'Label',
+                  placeholder: 'Lorem ipsum...',
+                  maxLines: 4,
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Password
+                const Text('Password', style: TextStyle(fontWeight: FontWeight.bold)),
+                const SizedBox(height: AppSpacing.sm),
+                const AppPasswordInput(
+                  label: 'Password',
+                  placeholder: 'Placeholder',
+                ),
+              ],
+            ),
           ],
+
         ),
       ),
     );
