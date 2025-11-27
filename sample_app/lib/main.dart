@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
-import 'features/showcase/view/showcase_page.dart';
+import 'core/routes/app_routes.dart';
+import 'core/routes/route_generator.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,10 +13,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Simple UI Kit Showcase',
-      theme: AppTheme.lightTheme, // Usando nosso tema customizado
+      title: 'Weather App',
+      theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
-      home: const ShowcasePage(),
+      initialRoute: AppRoutes.login,
+      onGenerateRoute: RouteGenerator.generateRoute,
     );
   }
 }
