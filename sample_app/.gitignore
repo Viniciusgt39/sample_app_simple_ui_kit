@@ -13,6 +13,7 @@
 migrate_working_dir/
 
 # IntelliJ related
+.iml
 *.iml
 *.ipr
 *.iws
@@ -48,4 +49,3 @@ app.*.map.json
 .packages
 build/
 .flutter-plugins
-
